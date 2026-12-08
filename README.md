@@ -1,6 +1,8 @@
-# 闪聚星球内容工作台-JEV-开发
+# 闪聚星球内容工作台
 
-这是当前工作台的公开源码副本，仓库名为 `shanju-planet-content-workbench-jev-dev`。保留前后端、启动脚本、数据库结构、内容处理规则和自动化测试；不包含任何用户业务数据库、已抓取正文/图片、登录态、API 密钥、运行日志或私人交付报告。
+这是 [`shanju-content-workbench`](https://github.com/michalflowers245-alt/shanju-content-workbench) 的公开源码快照，提供本机运行的中文内容研究与创作工作台。仓库包含前后端源码、通用启动脚本、数据库结构、内容处理规则和自动化测试；不包含用户业务数据库、已抓取正文/图片、登录态、API 密钥、运行日志或私人交付报告。
+
+> **项目状态：本机应用源码。** 运行时需要使用者自行配置模型连接和平台登录；联网研究与采集结果受平台权限、登录状态及网络影响。本仓库不提供托管在线服务，也不保证所有平台内容都能采集。
 
 从源码运行会建立新的本地数据目录，不会自带原工作台的账号资料或历史内容。模型连接、平台登录和可选的 JEV Key 需要由使用者自行配置。请勿将 `.workbench/`、`database/` 或完整数据交付压缩包上传到公开仓库，详见 [公开仓库安全说明](SECURITY.md)。
 
@@ -12,15 +14,34 @@
 研究员联网研究、核对来源并拆题 → 文案员工按人设与因果结构写稿 → 主编真实局部编辑并复核 → 最终文案
 ```
 
-## 使用
+## 安装与启动
 
-需要 Python 3.10+、Node.js 与 npm；平台采集另需本机 Google Chrome。请先完成前端构建，再启动后端：
+需要 Python 3.10+、Node.js 与 npm；平台采集另需本机 Google Chrome。先克隆源码：
 
 ```sh
-python -m venv .venv
-# macOS / Linux；Windows 使用 .venv\Scripts\activate
+git clone https://github.com/michalflowers245-alt/shanju-content-workbench.git
+cd shanju-content-workbench
+```
+
+macOS / Linux：
+
+```sh
+python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
+```
+
+Windows PowerShell：
+
+```powershell
+py -3 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+```
+
+完成前端构建并从仓库根目录启动：
+
+```sh
 cd frontend
 npm ci
 npm run build
@@ -28,7 +49,9 @@ cd ..
 python -m backend.app.main
 ```
 
-完成前端构建后，macOS 可双击 `启动 AI 文案工作台.command`，Windows 可双击 `启动文案工作台.bat`。macOS 启动器会寻找 Python 3.10 或更高版本、建立独立的 `.venv` 并安装依赖。公开源码不附带 `frontend/dist`、依赖或桌面快捷方式；本地数据交付包与本仓库是两种不同用途的产物。默认打开 `http://127.0.0.1:5191`，并使用 8789 模型代理端口和 9230 采集浏览器端口；端口可用环境变量覆盖。不要同时启动占用相同端口的另一份工作台。
+服务默认只监听 `127.0.0.1:5191`。构建后也可以使用仓库中的 `启动 AI 文案工作台.command`（macOS）或 `启动文案工作台.bat`（Windows）。启动器会建立本机运行环境；源码不含 `frontend/dist`、`node_modules`、个人桌面配置或历史业务数据。
+
+本机默认数据目录为仓库根目录下的 `.workbench/`，可用 `WORKBENCH_STATE_DIR` 指向另一个本机目录。SQLite 数据库、上传素材、导出文件、采集归档和运行日志留在该目录；不要将它提交或打包公开。默认模型代理和浏览器辅助服务使用本机端口，工作台服务端口可通过 `WORKBENCH_PORT` 覆盖。不要同时启动占用同一端口的另一份工作台。
 
 首次使用时进入“设置”，任选一种模型连接：
 
@@ -86,12 +109,27 @@ python -m backend.app.main
 
 隔离交付的默认代理地址为 `http://127.0.0.1:8789/v1`，默认模型为 `gpt-5.6-luna`。启动器会同时拉起只监听本机的 Codex OAuth 兼容代理；它通过已登录的 Codex 会话完成模型调用，工作台本身不读取会话 Token。研究、写稿、主编和改写阶段均使用 `reasoning_effort=max`。联网研究优先使用平台后台采集；若平台登录或安全验证未完成，工作台会暂停对应阶段并要求用户处理，不会静默降级成历史内容。
 
+
+## 常见问题与故障排查
+
+- **页面打不开或显示空白**：确认前端 `npm run build` 已成功，再重启后端；服务默认地址是 `http://127.0.0.1:5191/`。
+- **提示端口占用**：关闭自己启动的重复实例，或设置 `WORKBENCH_PORT` 使用其他本机端口。
+- **模型连接失败**：在“设置”中检查本机代理是否已启动并完成授权，或重新测试 DeepSeek Key 与模型选择。错误提示会显示连接失败原因。
+- **内容雷达没有结果/读取受限**：检查网络与专用 Chrome 的本人登录状态。平台可能需要安全验证或限制公开内容；不要绕过验证码或用旧缓存假装本轮采集成功。
+- **需要提交问题**：请在 [GitHub Issues](https://github.com/michalflowers245-alt/shanju-content-workbench/issues) 写明操作系统、Python/Node 版本、复现步骤和脱敏错误信息。不要附数据库、业务素材、截图中的个人信息、Token、API Key 或浏览器配置。
+
+## 许可
+
+原创软件源码按仓库中的 MIT `LICENSE` 授权。第三方依赖、商标、内容、图片、用户数据和单独授权素材不因该许可证自动获得授权；具体范围见 [`LICENSE-SCOPE.md`](LICENSE-SCOPE.md) 与 [`SECURITY.md`](SECURITY.md)。
+
 ## 开发验证
 
-```powershell
+```sh
 python -m pytest -q
 cd frontend
+npm ci
 npm run build
+npm run test:radar-verification
 ```
 
 后端 API 文档：`http://127.0.0.1:5191/docs`。

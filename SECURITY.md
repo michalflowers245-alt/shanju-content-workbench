@@ -18,4 +18,4 @@
 - 只处理自己有权使用的内容，不将抓取内容、客户资料或第三方图片随源码公开。
 - `scripts/package_workbench.py` 用于本地完整数据交付，可能打包当前数据库和归档；输出不适合直接作为公开 GitHub Release 附件。
 - `scripts/mcp/matchmaking-readonly-mcp.json` 是配置示例。使用前将所有 `/ABSOLUTE/PATH/TO/WORKBENCH` 替换为实际克隆路径，不要提交包含个人环境信息的修改版。
-- 本次公开上传未添加开源许可证；如需指定许可证，请由仓库所有者另行决定。
+- 原创软件源码按仓库中的 MIT `LICENSE` 授权，具体覆盖范围见 [`LICENSE-SCOPE.md`](LICENSE-SCOPE.md)。MIT 不覆盖第三方依赖、用户数据、品牌标识或未单独确认授权的内容与素材。
