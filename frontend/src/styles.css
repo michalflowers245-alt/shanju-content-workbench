@@ -361,7 +361,7 @@ select:focus, input:focus, textarea:focus { border-color: #a59bf4; box-shadow: 0
 
 .settings-page { max-width: 920px; margin: 0 auto; }
 .settings-stack { display: grid; gap: 16px; }
-.settings-card { padding: 24px; box-shadow: none; }
+.settings-card { min-width: 0; padding: 24px; box-shadow: none; }
 .settings-title { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
 .settings-title > div { flex: 1; }
 .settings-title h2 { margin: 0; font-size: 17px; }
@@ -384,7 +384,7 @@ select:focus, input:focus, textarea:focus { border-color: #a59bf4; box-shadow: 0
 .connection-form { display: grid; grid-template-columns: 180px minmax(230px,1fr) auto auto; align-items: end; gap: 9px; }
 .connection-form label { display: grid; gap: 6px; }
 .connection-form input, .connection-form select { width: 100%; height: 42px; }
-.security-note { margin: 13px 0 0; display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 10px; }
+.security-note { min-width: 0; margin: 13px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; color: var(--muted); font-size: 10px; }
 .security-note svg { width: 14px; }
 .skill-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
 .skill-grid article { min-height: 142px; padding: 14px; border: 1px solid var(--line); background: #fafafd; border-radius: 13px; display: flex; gap: 10px; }
@@ -414,7 +414,7 @@ select:focus, input:focus, textarea:focus { border-color: #a59bf4; box-shadow: 0
   .skill-grid article { min-height: 0; }
   .product-switcher { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .product-switcher > button { min-height: 76px; }
-  .mobile-nav { position: fixed; z-index: 30; left: 12px; right: 12px; bottom: 10px; height: 58px; display: grid; grid-template-columns: repeat(3, 1fr); padding: 5px; border: 1px solid var(--line); background: rgba(255,255,255,.92); backdrop-filter: blur(18px); border-radius: 17px; box-shadow: 0 10px 30px rgba(25,25,35,.15); }
+  .mobile-nav { position: fixed; z-index: 30; left: 12px; right: 12px; bottom: 10px; height: 58px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 5px; border: 1px solid var(--line); background: rgba(255,255,255,.92); backdrop-filter: blur(18px); border-radius: 17px; box-shadow: 0 10px 30px rgba(25,25,35,.15); }
   .mobile-nav button { justify-content: center; flex-direction: column; gap: 2px; border-radius: 11px; font-size: 10px; }
   .mobile-nav button.active { color: var(--purple); background: var(--purple-soft); }
   .page-shell { padding-bottom: 96px; }
